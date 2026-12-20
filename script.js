@@ -12,7 +12,7 @@
   // The contact form uses this to open the visitor's
   // email client with a pre-filled inquiry (no backend).
   // --------------------------------------------------
-  var RECIPIENT_EMAIL = 'contact@ravitejatax.com';
+  var RECIPIENT_EMAIL = 'ravitejagorjirla@gmail.com';
 
   // ---------- Helpers ----------
   function qs(sel, ctx) {
