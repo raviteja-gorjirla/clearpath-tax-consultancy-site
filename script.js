@@ -1,5 +1,5 @@
 /**
- * ClearPath Tax Consultancy - Site Script
+ * Raviteja Tax Consultancy Services - Site Script
  * Handles: header behavior, mobile nav, smooth anchor offset,
  * consultation form validation, and mailto lead handoff.
  */
@@ -12,7 +12,7 @@
   // The contact form uses this to open the visitor's
   // email client with a pre-filled inquiry (no backend).
   // --------------------------------------------------
-  var RECIPIENT_EMAIL = 'hello@clearpathtax.com';
+  var RECIPIENT_EMAIL = 'contact@ravitejatax.com';
 
   // ---------- Helpers ----------
   function qs(sel, ctx) {
@@ -325,7 +325,7 @@
     }
 
     var bodyLines = [
-      'Hello ClearPath Tax Consultancy,',
+      'Hello Raviteja Tax Consultancy Services,',
       '',
       'I would like to request a consultation. Here are my details:',
       '',
@@ -338,7 +338,7 @@
       values.message,
       '',
       '---',
-      'Sent from the ClearPath website contact form'
+      'Sent from the Raviteja Tax Consultancy Services website contact form'
     ];
 
     var mailto = 'mailto:' + encodeURIComponent(RECIPIENT_EMAIL)

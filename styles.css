@@ -1,5 +1,5 @@
 /* ===========================================
-   ClearPath Tax Consultancy - Styles
+   Raviteja Tax Consultancy Services Tax Consultancy - Styles
    =========================================== */
 :root {
   /* Brand */
@@ -773,6 +773,18 @@ summary:focus-visible {
   width: 100%;
   height: 100%;
   display: block;
+}
+
+.about-photo-inner-photo {
+  background: #e7efeb;
+}
+
+.about-photo-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center 18%;
 }
 
 .about-note {
