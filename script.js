@@ -126,6 +126,136 @@
     });
   }
 
+  // ---------- Mini game: Catch the Savings ----------
+  var gameArea = qs('#game-area');
+  var gameStart = qs('#game-start');
+  var gameScoreEl = qs('#game-score');
+  var gameTimeEl = qs('#game-time');
+  var gameOverlay = qs('#game-overlay');
+  var gameOverlayTitle = qs('#game-overlay-title');
+  var gameOverlayText = qs('#game-overlay-text');
+  var gameTip = qs('#game-tip');
+
+  if (gameArea && gameStart && gameScoreEl && gameTimeEl) {
+    var gameRunning = false;
+    var gameScore = 0;
+    var gameTimeLeft = 30;
+    var gameSpawnTimer = null;
+    var gameCountdownTimer = null;
+    var gameCoins = [];
+    var gameTips = [
+      'Tip: Filing on time helps avoid penalties.',
+      'Tip: Good bookkeeping makes tax season easier.',
+      'Tip: Smart planning can improve your savings.',
+      'Tip: Keep invoices and records organized.'
+    ];
+
+    function setGameScore(v) {
+      gameScore = v;
+      gameScoreEl.textContent = String(v);
+    }
+    function setGameTime(v) {
+      gameTimeLeft = v;
+      gameTimeEl.textContent = v + 's';
+    }
+    function showGameOverlay(title, text) {
+      if (gameOverlayTitle) gameOverlayTitle.textContent = title;
+      if (gameOverlayText) gameOverlayText.textContent = text;
+      if (gameOverlay) gameOverlay.classList.remove('hidden');
+    }
+    function hideGameOverlay() {
+      if (gameOverlay) gameOverlay.classList.add('hidden');
+    }
+    function clearGameCoins() {
+      gameCoins.forEach(function (c) {
+        if (c.el && c.el.parentNode) c.el.parentNode.removeChild(c.el);
+      });
+      gameCoins = [];
+    }
+    function endGame() {
+      gameRunning = false;
+      window.clearInterval(gameSpawnTimer);
+      window.clearInterval(gameCountdownTimer);
+      gameSpawnTimer = null;
+      gameCountdownTimer = null;
+      clearGameCoins();
+      gameStart.textContent = 'Play Again';
+      showGameOverlay('Time\'s up!', 'You collected ' + gameScore + ' coin' + (gameScore === 1 ? '' : 's') + '. Want to beat your score?');
+      if (gameTip) gameTip.textContent = gameTips[Math.floor(Math.random() * gameTips.length)];
+    }
+
+    function spawnCoin() {
+      if (!gameRunning) return;
+      var areaW = gameArea.clientWidth;
+      var size = 52;
+      var x = Math.max(8, Math.floor(Math.random() * Math.max(1, areaW - size - 16)));
+      var y = -60;
+      var speed = 1.3 + Math.random() * 1.7;
+      var el = document.createElement('button');
+      el.type = 'button';
+      el.className = 'game-coin';
+      el.setAttribute('aria-label', 'Collect coin');
+      el.textContent = '₹';
+      el.style.left = x + 'px';
+      el.style.top = y + 'px';
+      gameArea.appendChild(el);
+
+      var coin = { el: el, y: y, speed: speed, caught: false };
+      gameCoins.push(coin);
+
+      el.addEventListener('click', function () {
+        if (!gameRunning || coin.caught) return;
+        coin.caught = true;
+        setGameScore(gameScore + 1);
+        el.classList.add('caught');
+        window.setTimeout(function () {
+          if (el.parentNode) el.parentNode.removeChild(el);
+          gameCoins = gameCoins.filter(function (c) { return c.el !== el; });
+        }, 120);
+      });
+    }
+
+    function gameLoop() {
+      if (!gameRunning) return;
+      var areaH = gameArea.clientHeight;
+      for (var i = gameCoins.length - 1; i >= 0; i--) {
+        var coin = gameCoins[i];
+        if (coin.caught) continue;
+        coin.y += coin.speed;
+        coin.el.style.top = coin.y + 'px';
+        if (coin.y > areaH + 60) {
+          if (coin.el.parentNode) coin.el.parentNode.removeChild(coin.el);
+          gameCoins.splice(i, 1);
+        }
+      }
+      window.requestAnimationFrame(gameLoop);
+    }
+
+    function startGame() {
+      window.clearInterval(gameSpawnTimer);
+      window.clearInterval(gameCountdownTimer);
+      clearGameCoins();
+      setGameScore(0);
+      setGameTime(30);
+      gameRunning = true;
+      gameStart.textContent = 'Restart';
+      hideGameOverlay();
+      if (gameTip) gameTip.textContent = 'Tip: Tap the coins quickly before they fall!';
+
+      spawnCoin();
+      gameSpawnTimer = window.setInterval(spawnCoin, 750);
+      gameCountdownTimer = window.setInterval(function () {
+        setGameTime(gameTimeLeft - 1);
+        if (gameTimeLeft <= 0) {
+          endGame();
+        }
+      }, 1000);
+      window.requestAnimationFrame(gameLoop);
+    }
+
+    gameStart.addEventListener('click', startGame);
+  }
+
   // ---------- Reviews slider ----------
   var reviewSlides = qsa('.review-slide');
   var reviewDots = qsa('.review-dot');

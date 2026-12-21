@@ -946,6 +946,47 @@
       </div>
     </section>
 
+    <!-- Mini Game -->
+    <section class="section section-game" id="play" aria-labelledby="game-heading">
+      <div class="container game-layout">
+        <div class="game-intro">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Just for fun</p>
+          <h2 class="section-title" id="game-heading">Take a quick break.<br><span class="title-muted">Catch the savings!</span></h2>
+          <p class="section-lead">Tap the falling coins before they disappear. A little fun while you plan your finances.</p>
+          <div class="game-points">
+            <div class="game-point"><span class="game-point-dot" aria-hidden="true"></span><span>Tap/click coins to collect them</span></div>
+            <div class="game-point"><span class="game-point-dot" aria-hidden="true"></span><span>Score as much as you can in 30 seconds</span></div>
+            <div class="game-point"><span class="game-point-dot" aria-hidden="true"></span><span>Works on mobile and desktop</span></div>
+          </div>
+        </div>
+
+        <div class="game-card">
+          <div class="game-top">
+            <div class="game-stat">
+              <span class="game-stat-label">Score</span>
+              <span class="game-stat-value" id="game-score">0</span>
+            </div>
+            <div class="game-stat">
+              <span class="game-stat-label">Time</span>
+              <span class="game-stat-value" id="game-time">30s</span>
+            </div>
+            <button type="button" class="btn btn-primary game-start-btn" id="game-start">Start Game</button>
+          </div>
+
+          <div class="game-area" id="game-area" aria-label="Catch the savings game area">
+            <div class="game-overlay" id="game-overlay">
+              <div class="game-overlay-inner">
+                <div class="game-overlay-icon" aria-hidden="true">₹</div>
+                <p class="game-overlay-title" id="game-overlay-title">Catch the Savings</p>
+                <p class="game-overlay-text" id="game-overlay-text">Press Start and tap the coins as they fall.</p>
+              </div>
+            </div>
+          </div>
+          <p class="game-tip" id="game-tip">Tip: Every smart tax decision helps you save more.</p>
+        </div>
+      </div>
+    </section>
+
     <!-- Contact / Lead capture -->
     <section class="section section-contact" id="contact" aria-labelledby="contact-heading">
       <div class="container contact-layout">
@@ -1111,6 +1152,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=6"></script>
+  <script src="script.js?v=7"></script>
 </body>
 </html>
