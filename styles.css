@@ -1234,6 +1234,194 @@ summary:focus-visible {
   color: #c5d9ce;
 }
 
+
+/* ===========================================
+   Due dates slider
+   =========================================== */
+.section-due-dates {
+  background: #f7fbf9;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.due-slider-viewport {
+  overflow: hidden;
+  border-radius: 18px;
+}
+
+.due-track {
+  display: flex;
+  gap: 20px;
+  transition: transform 550ms ease;
+  will-change: transform;
+}
+
+.due-slide {
+  flex: 0 0 calc((100% - 40px) / 3);
+  min-width: 0;
+}
+
+.due-card {
+  position: relative;
+  min-height: 320px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid #d5e5df;
+  box-shadow: 0 10px 28px rgba(31, 45, 42, 0.08);
+  background: #dbeae4;
+}
+
+.due-card-media {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transform: scale(1);
+  transition: transform 500ms ease;
+}
+
+.due-card:hover .due-card-media {
+  transform: scale(1.04);
+}
+
+.due-card-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(16, 36, 31, 0.22) 0%, rgba(16, 36, 31, 0.45) 38%, rgba(16, 36, 31, 0.78) 100%),
+    linear-gradient(135deg, rgba(26, 92, 74, 0.22) 0%, rgba(26, 92, 74, 0.05) 100%);
+}
+
+.due-card-content {
+  position: relative;
+  z-index: 2;
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 28px 24px;
+  color: #f5faf8;
+}
+
+.due-tag {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(232, 246, 241, 0.16);
+  border: 1px solid rgba(232, 246, 241, 0.28);
+  color: #e7f4ef;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin: 0 0 16px;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.due-date {
+  margin: 0 0 10px;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 38px;
+  line-height: 1.05;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+}
+
+.due-date span {
+  display: block;
+  margin-top: 6px;
+  font-family: "DM Sans", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 500;
+  color: #dbeae5;
+  letter-spacing: 0;
+}
+
+.due-title {
+  margin: 0 0 10px;
+  font-size: 22px;
+  line-height: 1.25;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.due-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.75;
+  color: #e1ece8;
+  max-width: 300px;
+}
+
+.due-slider-controls {
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.due-slider-note {
+  margin: 0;
+  font-size: 13px;
+  color: #667773;
+  line-height: 1.7;
+}
+
+.due-dots {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.due-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  border: 0;
+  padding: 0;
+  background: #b7cec4;
+  cursor: pointer;
+  transition: all 220ms ease;
+}
+
+.due-dot:hover {
+  background: #7fae9b;
+}
+
+.due-dot.is-active {
+  width: 26px;
+  background: #1a5c4a;
+}
+
+.due-dot:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+
+@media (max-width: 1100px) {
+  .due-slide {
+    flex-basis: calc((100% - 20px) / 2);
+  }
+}
+
+@media (max-width: 700px) {
+  .due-slide {
+    flex-basis: 100%;
+  }
+  .due-card,
+  .due-card-content {
+    min-height: 290px;
+  }
+  .due-date {
+    font-size: 34px;
+  }
+}
+
 /* ===========================================
    Reviews slider
    =========================================== */
