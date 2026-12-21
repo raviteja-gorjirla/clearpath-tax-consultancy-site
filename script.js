@@ -77,17 +77,15 @@
       }, 2000);
     }
 
-    if (!reduceMotionHero.matches) {
-      var heroTimer = startHeroSlideshow();
-      document.addEventListener('visibilitychange', function () {
-        if (document.hidden) {
-          window.clearInterval(heroTimer);
-          heroTimer = null;
-        } else if (!heroTimer && !reduceMotionHero.matches) {
-          heroTimer = startHeroSlideshow();
-        }
-      });
-    }
+    var heroTimer = startHeroSlideshow();
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) {
+        window.clearInterval(heroTimer);
+        heroTimer = null;
+      } else if (!heroTimer) {
+        heroTimer = startHeroSlideshow();
+      }
+    });
   }
 
   // ---------- Reviews slider ----------
@@ -119,17 +117,15 @@
       });
     });
 
-    if (!reduceMotionReviews.matches) {
-      var reviewTimer = startReviewSlider();
-      document.addEventListener('visibilitychange', function () {
-        if (document.hidden) {
-          window.clearInterval(reviewTimer);
-          reviewTimer = null;
-        } else if (!reviewTimer && !reduceMotionReviews.matches) {
-          reviewTimer = startReviewSlider();
-        }
-      });
-    }
+    var reviewTimer = startReviewSlider();
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) {
+        window.clearInterval(reviewTimer);
+        reviewTimer = null;
+      } else if (!reviewTimer) {
+        reviewTimer = startReviewSlider();
+      }
+    });
   }
 
   // ---------- Mobile nav ----------
