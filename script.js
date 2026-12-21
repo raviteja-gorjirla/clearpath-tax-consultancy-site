@@ -1,18 +1,17 @@
 /**
  * Raviteja Tax Consultancy Services - Site Script
  * Handles: header behavior, mobile nav, smooth anchor offset,
- * consultation form validation, and mailto lead handoff.
+ * consultation form validation, and WhatsApp lead handoff.
  */
 (function () {
   'use strict';
 
   // --------------------------------------------------
   // CONFIGURATION
-  // Set this to your real receiving email address.
-  // The contact form uses this to open the visitor's
-  // email client with a pre-filled inquiry (no backend).
+  // WhatsApp number to receive consultation requests (country code + number, no + or spaces).
+  // The contact form opens WhatsApp with a pre-filled message.
   // --------------------------------------------------
-  var RECIPIENT_EMAIL = 'ravitejagorjirla@gmail.com';
+  var WHATSAPP_NUMBER = '919391308157';
 
   // ---------- Helpers ----------
   function qs(sel, ctx) {
@@ -55,6 +54,83 @@
   }
   window.addEventListener('scroll', updateHeader, { passive: true });
   updateHeader();
+
+  // ---------- Hero background slideshow ----------
+  var heroSlides = qsa('.hero-slide');
+  var heroDots = qsa('.hero-dot');
+  if (heroSlides.length > 1) {
+    var heroIndex = 0;
+    var reduceMotionHero = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    function showHeroSlide(next) {
+      heroSlides[heroIndex].classList.remove('is-active');
+      if (heroDots[heroIndex]) heroDots[heroIndex].classList.remove('is-active');
+      heroIndex = next;
+      heroSlides[heroIndex].classList.add('is-active');
+      if (heroDots[heroIndex]) heroDots[heroIndex].classList.add('is-active');
+    }
+
+    function startHeroSlideshow() {
+      return window.setInterval(function () {
+        var next = (heroIndex + 1) % heroSlides.length;
+        showHeroSlide(next);
+      }, 2000);
+    }
+
+    if (!reduceMotionHero.matches) {
+      var heroTimer = startHeroSlideshow();
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) {
+          window.clearInterval(heroTimer);
+          heroTimer = null;
+        } else if (!heroTimer && !reduceMotionHero.matches) {
+          heroTimer = startHeroSlideshow();
+        }
+      });
+    }
+  }
+
+  // ---------- Reviews slider ----------
+  var reviewSlides = qsa('.review-slide');
+  var reviewDots = qsa('.review-dot');
+  if (reviewSlides.length > 1) {
+    var reviewIndex = 0;
+    var reduceMotionReviews = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    function showReviewSlide(next) {
+      reviewSlides[reviewIndex].classList.remove('is-active');
+      if (reviewDots[reviewIndex]) reviewDots[reviewIndex].classList.remove('is-active');
+      reviewIndex = next;
+      reviewSlides[reviewIndex].classList.add('is-active');
+      if (reviewDots[reviewIndex]) reviewDots[reviewIndex].classList.add('is-active');
+    }
+
+    function startReviewSlider() {
+      return window.setInterval(function () {
+        var next = (reviewIndex + 1) % reviewSlides.length;
+        showReviewSlide(next);
+      }, 2000);
+    }
+
+    reviewDots.forEach(function (dot, idx) {
+      dot.addEventListener('click', function () {
+        if (idx === reviewIndex) return;
+        showReviewSlide(idx);
+      });
+    });
+
+    if (!reduceMotionReviews.matches) {
+      var reviewTimer = startReviewSlider();
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) {
+          window.clearInterval(reviewTimer);
+          reviewTimer = null;
+        } else if (!reviewTimer && !reduceMotionReviews.matches) {
+          reviewTimer = startReviewSlider();
+        }
+      });
+    }
+  }
 
   // ---------- Mobile nav ----------
   var toggle = qs('#nav-toggle');
@@ -165,9 +241,6 @@
   var successSummary = qs('#success-summary');
   var sendAnotherBtn = qs('#send-another');
 
-  // Optional: set a form endpoint (e.g. Formspree / Web3Forms) to submit via fetch.
-  // When empty, the form falls back to opening the visitor's email client (mailto).
-  var FORM_ENDPOINT = ''; // Example: 'https://formspree.io/f/yourFormId'
 
   function showFeedback(message, type) {
     if (!feedback) return;
@@ -318,13 +391,8 @@
     if (successBox) successBox.classList.remove('show');
   }
 
-  function buildMailto(values) {
-    var subject = 'Consultation request from ' + values.fullName;
-    if (values.service && values.serviceLabel && values.serviceLabel !== 'Select a service') {
-      subject += ' - ' + values.serviceLabel;
-    }
-
-    var bodyLines = [
+  function buildWhatsAppMessage(values) {
+    var lines = [
       'Hello Raviteja Tax Consultancy Services,',
       '',
       'I would like to request a consultation. Here are my details:',
@@ -338,46 +406,15 @@
       values.message,
       '',
       '---',
-      'Sent from the Raviteja Tax Consultancy Services website contact form'
+      'Sent from the Raviteja Tax Consultancy Services website'
     ];
-
-    var mailto = 'mailto:' + encodeURIComponent(RECIPIENT_EMAIL)
-      + '?subject=' + encodeURIComponent(subject)
-      + '&body=' + encodeURIComponent(bodyLines.join('\n'));
-
-    return mailto;
+    return lines.join('\n');
   }
 
-  function submitViaEndpoint(values) {
-    // Generic JSON POST. Works with endpoints that accept JSON (e.g. Formspree).
-    return fetch(FORM_ENDPOINT, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json'
-      },
-      body: JSON.stringify({
-        name: values.fullName,
-        fullName: values.fullName,
-        phone: values.phone,
-        email: values.email,
-        service: values.serviceLabel || values.service,
-        message: values.message,
-        _subject: 'Consultation request from ' + values.fullName
-      })
-    }).then(function (res) {
-      if (!res.ok) {
-        throw new Error('Request failed');
-      }
-      return res;
-    });
-  }
-
-  function submitViaMailto(values) {
-    // Open the user's email client with a pre-filled message.
-    var mailto = buildMailto(values);
-    // Use window.location.href for broad compatibility.
-    window.location.href = mailto;
+  function submitViaWhatsApp(values) {
+    var message = buildWhatsAppMessage(values);
+    var url = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(message);
+    window.open(url, '_blank', 'noopener');
     return Promise.resolve();
   }
 
@@ -414,12 +451,7 @@
 
       setSubmitting(true);
 
-      var submitPromise;
-      if (FORM_ENDPOINT) {
-        submitPromise = submitViaEndpoint(values);
-      } else {
-        submitPromise = submitViaMailto(values);
-      }
+      var submitPromise = submitViaWhatsApp(values);
 
       submitPromise
         .then(function () {
@@ -428,12 +460,7 @@
         })
         .catch(function () {
           setSubmitting(false);
-          // Fallback: if endpoint fails, offer mailto as a backup
-          if (FORM_ENDPOINT) {
-            showFeedback('Something went wrong while sending your request. You can try again, or email us directly at ' + RECIPIENT_EMAIL + '.', 'error');
-          } else {
-            showFeedback('We could not open your email client. Please email us directly at ' + RECIPIENT_EMAIL + '.', 'error');
-          }
+          showFeedback('We could not open WhatsApp. Please message us directly on WhatsApp at +91 93913 08157.', 'error');
         });
     });
   }

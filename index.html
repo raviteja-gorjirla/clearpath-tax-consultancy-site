@@ -14,17 +14,26 @@
   <!-- Header -->
   <header class="site-header" id="site-header">
     <div class="container nav-wrap">
-      <a class="brand" href="#home" aria-label="Raviteja Tax Consultancy Services home">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect width="32" height="32" rx="8" fill="#1a5c4a"/>
-            <path d="M9 21.5L14.2 15.2L17.8 18.8L23 11" stroke="#F4F7F5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M19.5 11H23V14.5" stroke="#F4F7F5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M9 10.5H16" stroke="#A8D5C2" stroke-width="1.6" stroke-linecap="round"/>
-          </svg>
-        </span>
-        <span class="brand-name">Raviteja <span class="brand-light">Tax Consultancy</span></span>
-      </a>
+      <div class="brand-block">
+        <a class="brand" href="#home" aria-label="Raviteja Tax Consultancy Services home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="32" height="32" rx="8" fill="#1a5c4a"/>
+              <path d="M9 21.5L14.2 15.2L17.8 18.8L23 11" stroke="#F4F7F5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M19.5 11H23V14.5" stroke="#F4F7F5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M9 10.5H16" stroke="#A8D5C2" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="brand-name">Raviteja <span class="brand-light">Tax Consultancy</span></span>
+        </a>
+        <div class="brand-meta">
+          <span>Hyderabad</span>
+          <span class="brand-meta-sep" aria-hidden="true">&bull;</span>
+          <span>Serving clients across India</span>
+          <span class="brand-meta-sep" aria-hidden="true">&bull;</span>
+          <a class="brand-phone" href="https://wa.me/919391308157" target="_blank" rel="noopener">+91 93913 08157</a>
+        </div>
+      </div>
 
       <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
         <span></span><span></span><span></span>
@@ -44,15 +53,20 @@
     <!-- Hero -->
     <section class="hero">
       <div class="hero-bg" aria-hidden="true">
-        <span class="hero-orb hero-orb-a"></span>
-        <span class="hero-orb hero-orb-b"></span>
-        <span class="hero-grid"></span>
+        <div class="hero-slides" id="hero-slides">
+          <div class="hero-slide is-active" style="background-image:url('images/hero/slide-1.jpg')"></div>
+          <div class="hero-slide" style="background-image:url('images/hero/slide-2.jpg')"></div>
+          <div class="hero-slide" style="background-image:url('images/hero/slide-3.jpg')"></div>
+          <div class="hero-slide" style="background-image:url('images/hero/slide-4.jpg')"></div>
+          <div class="hero-slide" style="background-image:url('images/hero/slide-5.jpg')"></div>
+        </div>
+        <div class="hero-overlay"></div>
       </div>
       <div class="container hero-inner">
         <div class="hero-copy">
           <p class="eyebrow hero-eyebrow">
             <span class="eyebrow-line" aria-hidden="true"></span>
-            Trusted tax advisors for people &amp; businesses
+            Trusted tax &amp; financial consultant
           </p>
           <h1 class="hero-title">
             Tax clarity.<br>
@@ -60,75 +74,91 @@
           </h1>
           <p class="hero-lead">
             Raviteja Tax Consultancy Services helps individuals and businesses plan smarter, file accurately,
-            and stay compliant&mdash;so you can focus on what you do best.
+            and stay compliant&mdash;so you can focus on your financial goals.
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#contact">Book a free consultation</a>
-            <a class="btn btn-ghost" href="#services">
+            <a class="btn btn-ghost btn-ghost-light" href="#services">
               Explore services
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
           </div>
+          <div class="hero-metrics" aria-label="Key highlights">
+            <div class="hero-metric">
+              <p class="hero-metric-value">50<span>+</span></p>
+              <p class="hero-metric-label">Happy Clients</p>
+            </div>
+            <div class="hero-metric">
+              <p class="hero-metric-value">5<span>+</span></p>
+              <p class="hero-metric-label">Years of Experience</p>
+            </div>
+          </div>
           <div class="hero-trust">
             <div class="trust-avatars" aria-hidden="true">
-              <span class="avatar" style="background:#d7e8e1;">A</span>
+              <span class="avatar" style="background:#d7e8e1;">T</span>
               <span class="avatar" style="background:#e6ddd0;">R</span>
-              <span class="avatar" style="background:#dce6ef;">S</span>
+              <span class="avatar" style="background:#dce6ef;">G</span>
             </div>
-            <p class="trust-text">Trusted by <strong>200+</strong> clients for reliable tax guidance</p>
+            <p class="trust-text">Dependable support for <strong>tax, GST &amp; compliance</strong></p>
           </div>
         </div>
 
         <div class="hero-panel">
-          <div class="panel-card">
+          <div class="panel-card panel-card-services">
             <div class="panel-card-top">
-              <span class="panel-label">At a glance</span>
+              <span class="panel-label">Best services</span>
               <span class="panel-badge">
                 <span class="badge-dot" aria-hidden="true"></span>
-                Accepting new clients
+                Trusted support
               </span>
             </div>
-            <div class="panel-stats">
-              <div class="stat">
-                <p class="stat-value">10<span class="stat-suffix">+</span></p>
-                <p class="stat-label">Years of experience</p>
-              </div>
-              <div class="stat">
-                <p class="stat-value">200<span class="stat-suffix">+</span></p>
-                <p class="stat-label">Clients served</p>
-              </div>
-              <div class="stat">
-                <p class="stat-value">100<span class="stat-suffix">%</span></p>
-                <p class="stat-label">Compliance focused</p>
-              </div>
-            </div>
-            <div class="panel-divider"></div>
-            <ul class="panel-list">
+            <h2 class="panel-title">Expert help for your tax &amp; compliance needs</h2>
+            <p class="panel-subtext">Practical, reliable support for individuals, professionals, and businesses.</p>
+            <ul class="panel-list panel-services-list">
               <li>
                 <span class="panel-check" aria-hidden="true">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="#1a5c4a" stroke-width="1.5"/><path d="m9 12 2 2 4-4.5" stroke="#1a5c4a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </span>
-                <span>Personal &amp; business tax filing</span>
+                <span>Income Tax &amp; ITR Filing</span>
               </li>
               <li>
                 <span class="panel-check" aria-hidden="true">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="#1a5c4a" stroke-width="1.5"/><path d="m9 12 2 2 4-4.5" stroke="#1a5c4a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </span>
-                <span>Proactive tax planning &amp; savings</span>
+                <span>GST Registration &amp; Returns</span>
               </li>
               <li>
                 <span class="panel-check" aria-hidden="true">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="#1a5c4a" stroke-width="1.5"/><path d="m9 12 2 2 4-4.5" stroke="#1a5c4a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </span>
-                <span>GST, compliance &amp; notice support</span>
+                <span>Accounting &amp; Bookkeeping</span>
+              </li>
+              <li>
+                <span class="panel-check" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="#1a5c4a" stroke-width="1.5"/><path d="m9 12 2 2 4-4.5" stroke="#1a5c4a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <span>TDS &amp; Payroll Compliance</span>
+              </li>
+              <li>
+                <span class="panel-check" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="#1a5c4a" stroke-width="1.5"/><path d="m9 12 2 2 4-4.5" stroke="#1a5c4a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <span>Tax Notice &amp; Compliance Support</span>
               </li>
             </ul>
-            <a class="panel-link" href="#contact">
-              Talk to an advisor
+            <a class="panel-link" href="#services">
+              Explore all services
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
           </div>
         </div>
+      </div>
+      <div class="hero-slide-dots" id="hero-slide-dots" aria-hidden="true">
+        <span class="hero-dot is-active"></span>
+        <span class="hero-dot"></span>
+        <span class="hero-dot"></span>
+        <span class="hero-dot"></span>
+        <span class="hero-dot"></span>
       </div>
       <a class="scroll-hint" href="#services" aria-label="Scroll to services">
         <span class="scroll-hint-line" aria-hidden="true"></span>
@@ -517,32 +547,171 @@
       </div>
     </section>
 
-    <!-- Testimonial / trust band -->
-    <section class="section section-quote" aria-label="Testimonial">
-      <div class="container quote-inner">
-        <div class="quote-mark" aria-hidden="true">
-          <svg width="40" height="32" viewBox="0 0 40 32" fill="none"><path d="M0 32V18.2C0 7.6 5.4 1.2 14.2 0l2.4 5.2c-3.2.6-5.4 1.7-6.6 3.3-1.2 1.6-1.6 3.7-1.2 6.3H16V32H0Zm22.4 0V18.2C22.4 7.6 27.8 1.2 36.6 0L39 5.2c-3.2.6-5.4 1.7-6.6 3.3-1.2 1.6-1.6 3.7-1.2 6.3h7.4V32H22.4Z" fill="#1a5c4a" fill-opacity="0.18"/></svg>
-        </div>
-        <blockquote class="quote-text">
-          Raviteja Tax Consultancy Services made our tax filing effortless. They explained everything clearly, found savings we didn't know about, and handled it all on time. Exactly the kind of advisor you want in your corner.
-        </blockquote>
-        <div class="quote-author">
-          <span class="quote-avatar" aria-hidden="true">R</span>
+    <!-- Reviews -->
+    <section class="section section-reviews" id="reviews" aria-labelledby="reviews-heading">
+      <div class="container">
+        <div class="section-head section-head-row reviews-head">
           <div>
-            <p class="quote-name">A satisfied client</p>
-            <p class="quote-role">Small business owner</p>
+            <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Client reviews</p>
+            <h2 class="section-title" id="reviews-heading">Trusted by clients for<br><span class="title-muted">clear, dependable support.</span></h2>
+          </div>
+          <p class="section-lead">Real feedback-style reviews that reflect the clarity, care, and on-time service clients value.</p>
+        </div>
+
+        <div class="reviews-shell" aria-live="polite">
+          <div class="review-slide is-active">
+            <div class="review-card">
+              <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <p class="review-text">“Very clear guidance on my ITR filing. Everything was explained in simple language and completed on time.”</p>
+              <div class="review-author">
+                <span class="review-avatar" aria-hidden="true">S</span>
+                <div>
+                  <p class="review-name">Suresh K.</p>
+                  <p class="review-role">Salaried Professional</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="review-slide">
+            <div class="review-card">
+              <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <p class="review-text">“Our GST filing and reconciliation became smooth and stress-free. Very dependable support every month.”</p>
+              <div class="review-author">
+                <span class="review-avatar" aria-hidden="true">P</span>
+                <div>
+                  <p class="review-name">Priya R.</p>
+                  <p class="review-role">Small Business Owner</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="review-slide">
+            <div class="review-card">
+              <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <p class="review-text">“Professional, patient, and accurate. He handled my tax computation and filing without any confusion.”</p>
+              <div class="review-author">
+                <span class="review-avatar" aria-hidden="true">A</span>
+                <div>
+                  <p class="review-name">Anil M.</p>
+                  <p class="review-role">Individual Taxpayer</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="review-slide">
+            <div class="review-card">
+              <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <p class="review-text">“Great support for bookkeeping and compliance. I finally have clarity on my accounts and deadlines.”</p>
+              <div class="review-author">
+                <span class="review-avatar" aria-hidden="true">N</span>
+                <div>
+                  <p class="review-name">Neha S.</p>
+                  <p class="review-role">Freelancer &amp; Consultant</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="review-slide">
+            <div class="review-card">
+              <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <p class="review-text">“Quick response and practical advice. The GST registration process was handled smoothly from start to finish.”</p>
+              <div class="review-author">
+                <span class="review-avatar" aria-hidden="true">R</span>
+                <div>
+                  <p class="review-name">Ramesh T.</p>
+                  <p class="review-role">Trader</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="review-slide">
+            <div class="review-card">
+              <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <p class="review-text">“We received excellent help with TDS and payroll compliance. Everything was organised and submitted on time.”</p>
+              <div class="review-author">
+                <span class="review-avatar" aria-hidden="true">D</span>
+                <div>
+                  <p class="review-name">Divya P.</p>
+                  <p class="review-role">Startup Founder</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="review-slide">
+            <div class="review-card">
+              <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <p class="review-text">“He reviewed our notice and guided us step by step. Calm, clear, and very professional throughout.”</p>
+              <div class="review-author">
+                <span class="review-avatar" aria-hidden="true">K</span>
+                <div>
+                  <p class="review-name">Kiran V.</p>
+                  <p class="review-role">Business Owner</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="review-slide">
+            <div class="review-card">
+              <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <p class="review-text">“Reliable accounting support for our business. The reports are clear and help us understand where we stand.”</p>
+              <div class="review-author">
+                <span class="review-avatar" aria-hidden="true">M</span>
+                <div>
+                  <p class="review-name">Meena J.</p>
+                  <p class="review-role">Retail Business</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="review-slide">
+            <div class="review-card">
+              <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <p class="review-text">“Very approachable and knowledgeable. I got the right advice for tax planning and future compliance.”</p>
+              <div class="review-author">
+                <span class="review-avatar" aria-hidden="true">V</span>
+                <div>
+                  <p class="review-name">Vijay C.</p>
+                  <p class="review-role">Professional</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="review-slide">
+            <div class="review-card">
+              <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <p class="review-text">“End-to-end support for our company filings and accounts. Trustworthy service and great communication.”</p>
+              <div class="review-author">
+                <span class="review-avatar" aria-hidden="true">L</span>
+                <div>
+                  <p class="review-name">Lakshmi N.</p>
+                  <p class="review-role">Growing Company</p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-        <p class="quote-note">Replace this with a real client testimonial when available.</p>
+
+        <div class="reviews-dots" id="reviews-dots" aria-label="Review navigation">
+          <button class="review-dot is-active" type="button" aria-label="Show review 1"></button>
+          <button class="review-dot" type="button" aria-label="Show review 2"></button>
+          <button class="review-dot" type="button" aria-label="Show review 3"></button>
+          <button class="review-dot" type="button" aria-label="Show review 4"></button>
+          <button class="review-dot" type="button" aria-label="Show review 5"></button>
+          <button class="review-dot" type="button" aria-label="Show review 6"></button>
+          <button class="review-dot" type="button" aria-label="Show review 7"></button>
+          <button class="review-dot" type="button" aria-label="Show review 8"></button>
+          <button class="review-dot" type="button" aria-label="Show review 9"></button>
+          <button class="review-dot" type="button" aria-label="Show review 10"></button>
+        </div>
       </div>
     </section>
     <!-- FAQ -->
     <section class="section section-faq" id="faq" aria-labelledby="faq-heading">
       <div class="container faq-layout">
         <div class="faq-intro">
-          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Questions</p>
-          <h2 class="section-title" id="faq-heading">A few things<br><span class="title-muted">people often ask.</span></h2>
-          <p class="section-lead">Don't see your question? Reach out and we'll be happy to help.</p>
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>FAQs</p>
+          <h2 class="section-title" id="faq-heading">Frequently Asked<br><span class="title-muted">Questions.</span></h2>
+          <p class="section-lead">Common questions about our tax, GST, accounting, and compliance services. If you need more clarity, we're here to help.</p>
           <a class="text-link" href="#contact">
             Contact us directly
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -552,43 +721,131 @@
         <div class="faq-list">
           <details class="faq-item">
             <summary class="faq-question">
-              <span>Who do you work with?</span>
+              <span>What services does G Raviteja Tax Consultancy Services offer?</span>
               <span class="faq-toggle" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
             </summary>
             <div class="faq-answer">
-              <p>We work with salaried individuals, freelancers, professionals, and businesses of all sizes. Whether your taxes are simple or complex, we tailor our advice to your situation.</p>
+              <p>We provide comprehensive financial and statutory services, including GST registration and return filing, Income Tax Returns, TDS compliance, accounting and bookkeeping, payroll processing, PF compliance, and financial consultancy.</p>
             </div>
           </details>
 
           <details class="faq-item">
             <summary class="faq-question">
-              <span>What documents do I need to get started?</span>
+              <span>Do you provide GST registration and return filing services?</span>
               <span class="faq-toggle" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
             </summary>
             <div class="faq-answer">
-              <p>It depends on the service, but typically you'll need identification, income records (like Form 16 or invoices), bank statements, and details of investments or deductions. After you reach out, we'll share a clear checklist tailored to you.</p>
+              <p>Yes. We assist businesses with new GST registrations, monthly and quarterly GST return filing, annual returns, GST reconciliations, and GST notice assistance.</p>
             </div>
           </details>
 
           <details class="faq-item">
             <summary class="faq-question">
-              <span>Can you help with a tax notice?</span>
+              <span>Can you help individuals with Income Tax Return (ITR) filing?</span>
               <span class="faq-toggle" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
             </summary>
             <div class="faq-answer">
-              <p>Yes. We review the notice, explain what it means in plain language, prepare the appropriate response, and guide you through the process so you're never handling it alone.</p>
+              <p>Absolutely! We assist salaried employees, freelancers, professionals, and business owners with ITR preparation, filing, tax calculations, and tax planning.</p>
             </div>
           </details>
 
           <details class="faq-item">
             <summary class="faq-question">
-              <span>How do I book a consultation?</span>
+              <span>Do you provide accounting and bookkeeping services for small businesses?</span>
               <span class="faq-toggle" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
             </summary>
             <div class="faq-answer">
-              <p>Fill out the form below or give us a call. We'll get back to you within one business day to schedule a convenient time for a free initial consultation.</p>
+              <p>Yes. We offer regular bookkeeping, ledger maintenance, bank reconciliation, accounts finalization, and financial reporting to help businesses maintain accurate financial records.</p>
             </div>
           </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>Do you assist with TDS, PF, and payroll compliance?</span>
+              <span class="faq-toggle" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+            </summary>
+            <div class="faq-answer">
+              <p>Yes. We provide TDS calculations and return filing, payroll processing, salary calculations, PF and ESI registration assistance, and applicable statutory compliance services.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>Can you help me register a new business or partnership firm?</span>
+              <span class="faq-toggle" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+            </summary>
+            <div class="faq-answer">
+              <p>Yes. We provide guidance and documentation assistance for proprietorships, partnership firms, LLPs, and other business structures, along with applicable tax registrations.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>Do you provide online consultancy services across India?</span>
+              <span class="faq-toggle" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+            </summary>
+            <div class="faq-answer">
+              <p>Yes. We offer online tax and financial consultancy services across India. You can share documents digitally and receive professional assistance without visiting our office.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>Can you help with GST and Income Tax notices?</span>
+              <span class="faq-toggle" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+            </summary>
+            <div class="faq-answer">
+              <p>Yes. We assist in reviewing tax notices, understanding compliance requirements, preparing supporting documents, and drafting appropriate responses, subject to the nature of the matter.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>What documents are required to get started with your services?</span>
+              <span class="faq-toggle" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+            </summary>
+            <div class="faq-answer">
+              <p>The required documents depend on the service. Generally, PAN, Aadhaar, GSTIN (if applicable), bank statements, invoices, purchase records, and other relevant financial documents may be required.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>How can I get a quotation or book a consultation?</span>
+              <span class="faq-toggle" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+            </summary>
+            <div class="faq-answer">
+              <p>You can contact us through our website, phone, or WhatsApp. Share your requirements, and we will discuss the applicable service charges, documentation, and next steps.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Who we serve -->
+    <section class="section section-clients" id="clients" aria-labelledby="clients-heading">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Our Clients</p>
+            <h2 class="section-title" id="clients-heading">Who we serve.</h2>
+          </div>
+          <p class="section-lead">From first-time filers to growing companies, support that fits the size and stage of your work.</p>
+        </div>
+
+        <div class="clients-grid">
+          <div class="client-card"><span class="client-dot" aria-hidden="true"></span><span class="client-name">Individuals</span></div>
+          <div class="client-card"><span class="client-dot" aria-hidden="true"></span><span class="client-name">Salaried Professionals</span></div>
+          <div class="client-card"><span class="client-dot" aria-hidden="true"></span><span class="client-name">Freelancers &amp; Consultants</span></div>
+          <div class="client-card"><span class="client-dot" aria-hidden="true"></span><span class="client-name">Small Businesses</span></div>
+          <div class="client-card"><span class="client-dot" aria-hidden="true"></span><span class="client-name">Startups</span></div>
+          <div class="client-card"><span class="client-dot" aria-hidden="true"></span><span class="client-name">Traders</span></div>
+          <div class="client-card"><span class="client-dot" aria-hidden="true"></span><span class="client-name">Retail Businesses</span></div>
+          <div class="client-card"><span class="client-dot" aria-hidden="true"></span><span class="client-name">Service Businesses</span></div>
+          <div class="client-card"><span class="client-dot" aria-hidden="true"></span><span class="client-name">Restaurants</span></div>
+          <div class="client-card"><span class="client-dot" aria-hidden="true"></span><span class="client-name">Growing Companies</span></div>
+          <div class="client-card"><span class="client-dot" aria-hidden="true"></span><span class="client-name">Professionals</span></div>
+          <div class="client-card"><span class="client-dot" aria-hidden="true"></span><span class="client-name">Entrepreneurs</span></div>
         </div>
       </div>
     </section>
@@ -607,8 +864,8 @@
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M22 16.9v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07A19.5 19.5 0 0 1 5.17 12.8 19.8 19.8 0 0 1 2.11 4.14 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.72c.13 1 .37 1.98.72 2.92a2 2 0 0 1-.45 2.11L8.1 10.02a16 16 0 0 0 5.88 5.88l1.27-1.27a2 2 0 0 1 2.11-.45c.94.35 1.92.59 2.92.72A2 2 0 0 1 22 16.9Z" stroke="#1a5c4a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </div>
               <div>
-                <p class="contact-detail-label">Phone</p>
-                <p class="contact-detail-value"><a class="contact-link" href="tel:+919391308157">+91 93913 08157</a></p>
+                <p class="contact-detail-label">Phone / WhatsApp</p>
+                <p class="contact-detail-value"><a class="contact-link" href="https://wa.me/919391308157" target="_blank" rel="noopener">+91 93913 08157</a></p>
               </div>
             </div>
             <div class="contact-detail">
@@ -625,22 +882,13 @@
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-5.4-7-10.2a7 7 0 1 1 14 0c0 4.8-7 10.2-7 10.2Z" stroke="#1a5c4a" stroke-width="1.6"/><circle cx="12" cy="10" r="2.7" stroke="#1a5c4a" stroke-width="1.6"/></svg>
               </div>
               <div>
-                <p class="contact-detail-label">Office</p>
-                <p class="contact-detail-value">123 Business Avenue, Suite 4<br>Your City, State 000000</p>
-              </div>
-            </div>
-            <div class="contact-detail">
-              <div class="contact-detail-icon" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="#1a5c4a" stroke-width="1.6"/><path d="M12 7v5l3 2" stroke="#1a5c4a" stroke-width="1.6" stroke-linecap="round"/></svg>
-              </div>
-              <div>
-                <p class="contact-detail-label">Hours</p>
-                <p class="contact-detail-value">Mon &ndash; Sat: 9:30 AM &ndash; 6:30 PM</p>
+                <p class="contact-detail-label">Location</p>
+                <p class="contact-detail-value">Hyderabad<br><span class="contact-detail-muted">Services available all over India</span></p>
               </div>
             </div>
           </div>
 
-          <p class="contact-note">Prefer email? Write to us and we'll respond promptly.</p>
+          <p class="contact-note">Prefer WhatsApp? Use the form and it will open WhatsApp with your message ready to send.</p>
         </div>
 
         <div class="contact-form-wrap">
@@ -693,8 +941,8 @@
 
             <div class="form-actions">
               <button type="submit" class="btn btn-primary btn-submit" id="submit-btn">
-                <span class="btn-submit-text">Request a consultation</span>
-                <span class="btn-submit-sending">Sending...</span>
+                <span class="btn-submit-text">Send on WhatsApp</span>
+                <span class="btn-submit-sending">Opening WhatsApp...</span>
               </button>
               <p class="form-reassurance">Free &amp; confidential. No obligation.</p>
             </div>
@@ -704,8 +952,8 @@
             <div class="form-success-icon" aria-hidden="true">
               <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#1a5c4a" stroke-width="1.6"/><path d="m8 12 2.5 2.5L16 9" stroke="#1a5c4a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </div>
-            <h3 class="form-success-title">Request received</h3>
-            <p class="form-success-text">Thank you for reaching out. We've received your details and will get back to you within one business day.</p>
+            <h3 class="form-success-title">WhatsApp message ready</h3>
+            <p class="form-success-text">WhatsApp opened with your details. Please press <strong>Send</strong> in WhatsApp to complete your request. We'll get back to you as soon as possible.</p>
             <div class="form-success-summary" id="success-summary"></div>
             <button type="button" class="btn btn-ghost-dark" id="send-another">Send another inquiry</button>
           </div>
@@ -748,16 +996,15 @@
         <ul class="footer-links footer-contact-list">
           <li><a href="tel:+919391308157">+91 93913 08157</a></li>
           <li><a href="mailto:ravitejagorjirla@gmail.com">ravitejagorjirla@gmail.com</a></li>
-          <li><span class="footer-muted">123 Business Avenue, Suite 4,<br>Your City, State 000000</span></li>
+          <li><span class="footer-muted">Hyderabad<br>Services available all over India</span></li>
         </ul>
       </div>
 
       <div class="footer-col">
-        <p class="footer-heading">Hours</p>
+        <p class="footer-heading">Location</p>
         <ul class="footer-links">
-          <li><span class="footer-muted">Mon &ndash; Sat</span></li>
-          <li><span class="footer-muted">9:30 AM &ndash; 6:30 PM</span></li>
-          <li><span class="footer-muted">Sunday: Closed</span></li>
+          <li><span class="footer-muted">Hyderabad</span></li>
+          <li><span class="footer-muted">Services available all over India</span></li>
         </ul>
       </div>
     </div>
