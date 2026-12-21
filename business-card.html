@@ -3,278 +3,279 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Raviteja Tax Consultancy - Business Card</title>
+  <title>Raviteja Tax Consultancy - Professional Business Card</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --ink: #1f2d2a;
-      --muted: #5f716c;
+      --ink: #1f2f2b;
+      --muted: #61726d;
       --green: #1a5c4a;
-      --green-dark: #134438;
-      --mint: #eaf4f0;
-      --mint-2: #dceee7;
-      --line: #d7e6e0;
-      --paper: #f8fbfa;
-      --gold: #c89a4a;
+      --green-dark: #124236;
+      --mint: #edf6f2;
+      --line: #d9e6e1;
+      --paper: #f6f8f7;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: "DM Sans", Arial, sans-serif;
-      background: #eef3f1;
+      background: #eef2f0;
       color: var(--ink);
       padding: 32px 20px 48px;
+      -webkit-font-smoothing: antialiased;
     }
     .page {
-      max-width: 1180px;
+      max-width: 1120px;
       margin: 0 auto;
     }
-    h1 {
+    .page-title {
       font-family: "Playfair Display", Georgia, serif;
-      font-size: 34px;
-      margin: 0 0 8px;
+      font-size: 32px;
       color: #183b33;
+      margin: 0 0 8px;
+      letter-spacing: -0.01em;
     }
-    .intro {
-      margin: 0 0 26px;
+    .page-sub {
+      margin: 0 0 22px;
       color: #5f716c;
-      font-size: 15px;
+      font-size: 14px;
       line-height: 1.7;
-      max-width: 820px;
+      max-width: 760px;
     }
-    .print-note {
-      margin: 0 0 24px;
-      padding: 14px 16px;
+    .note {
       background: #fff;
       border: 1px solid #dbe7e2;
       border-radius: 10px;
-      color: #4f625d;
-      font-size: 14px;
+      padding: 14px 16px;
+      font-size: 13px;
       line-height: 1.7;
+      color: #51645f;
+      margin-bottom: 28px;
     }
     .cards {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 28px;
+      gap: 32px;
       align-items: start;
     }
-    .card-wrap { min-width: 0; }
-    .label {
-      font-size: 12px;
+    .card-block { min-width: 0; }
+    .side-label {
+      font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: #5f716c;
+      color: #647570;
       margin: 0 0 10px;
     }
     .card {
       width: 3.5in;
       height: 2in;
-      border-radius: 0;
-      overflow: hidden;
       position: relative;
-      box-shadow: 0 14px 34px rgba(31, 45, 42, 0.12);
+      overflow: hidden;
       background: #fff;
-      margin: 0 auto;
+      box-shadow: 0 18px 40px rgba(28, 43, 39, 0.14);
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
     }
 
-    /* Front */
+    /* ===================== FRONT ===================== */
     .front {
-      background:
-        radial-gradient(circle at 88% 18%, rgba(168, 213, 194, 0.45), rgba(168, 213, 194, 0) 28%),
-        linear-gradient(135deg, #fbfefd 0%, #f2f8f5 52%, #e9f3ee 100%);
-      border: 1px solid #d8e6e0;
-      padding: 0;
+      background: #fcfefd;
+      border: 1px solid #dbe7e2;
     }
-    .front::before {
-      content: "";
+    .front-accent {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 10px;
+      background: linear-gradient(180deg, #1a5c4a 0%, #2a7a64 100%);
+    }
+    .front-top-accent {
       position: absolute;
       top: 0;
-      left: 0;
-      width: 0.34in;
-      height: 100%;
-      background: linear-gradient(180deg, #1a5c4a 0%, #2c7a63 100%);
-    }
-    .front::after {
-      content: "";
-      position: absolute;
-      right: -28px;
-      bottom: -28px;
-      width: 120px;
-      height: 120px;
-      border: 1px solid rgba(26, 92, 74, 0.14);
-      border-radius: 50%;
+      right: 0;
+      width: 1.35in;
+      height: 4px;
+      background: linear-gradient(90deg, #9bcab7 0%, #1a5c4a 100%);
     }
     .front-inner {
       position: relative;
-      z-index: 2;
       height: 100%;
-      padding: 0.28in 0.3in 0.24in 0.54in;
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 14px;
-    }
-    .brand-row {
+      padding: 0.28in 0.28in 0.24in 0.42in;
       display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 14px;
+      justify-content: space-between;
+      gap: 0.18in;
     }
-    .logo {
+    .front-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
+      flex: 1;
+    }
+    .brand {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .brand-mark {
       width: 34px;
       height: 34px;
       border-radius: 9px;
-      background: #1a5c4a;
+      background: var(--green);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: 0 4px 10px rgba(26, 92, 74, 0.18);
     }
-    .logo svg { width: 20px; height: 20px; display: block; }
+    .brand-mark svg { width: 20px; height: 20px; display: block; }
+    .brand-text { padding-top: 1px; }
     .brand-name {
-      font-size: 15px;
-      line-height: 1.15;
+      font-size: 14px;
       font-weight: 700;
-      color: #183b33;
+      color: #173a32;
+      line-height: 1.15;
+      margin: 0;
       letter-spacing: 0.01em;
     }
-    .brand-name span {
-      display: block;
-      font-size: 10px;
-      font-weight: 600;
-      color: #5e746e;
-      margin-top: 3px;
-      letter-spacing: 0.08em;
+    .brand-tag {
+      margin: 4px 0 0;
+      font-size: 7.2px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
+      color: #6a7d78;
     }
-    .person {
-      margin-top: 10px;
-    }
+    .person { margin-top: 10px; }
     .person-name {
       font-family: "Playfair Display", Georgia, serif;
-      font-size: 28px;
+      font-size: 29px;
       line-height: 1;
-      color: #163a32;
-      margin: 0 0 6px;
+      color: #163830;
+      margin: 0;
       letter-spacing: -0.01em;
     }
-    .person-title {
-      font-size: 10px;
+    .person-role {
+      margin: 6px 0 0;
+      font-size: 8px;
       font-weight: 700;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: #1a5c4a;
-      margin: 0 0 16px;
+      color: var(--green);
     }
-    .services {
-      font-size: 8.4px;
-      line-height: 1.6;
-      color: #526662;
-      max-width: 2.2in;
-      margin: 0;
+    .divider {
+      width: 34px;
+      height: 2px;
+      background: #cfe0d9;
+      margin: 12px 0 10px;
+      border-radius: 2px;
     }
-    .services strong { color: #23423b; }
-    .contact {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      margin-top: auto;
-      padding-bottom: 2px;
+    .contact-list {
+      display: grid;
+      gap: 6px;
     }
-    .contact-item {
-      display: flex;
-      align-items: flex-start;
+    .contact-row {
+      display: grid;
+      grid-template-columns: 16px 1fr;
       gap: 8px;
-      font-size: 8.5px;
+      align-items: start;
+      font-size: 8.4px;
       line-height: 1.45;
-      color: #304542;
+      color: #314541;
     }
-    .icon {
+    .c-icon {
       width: 16px;
       height: 16px;
       border-radius: 50%;
-      background: rgba(26, 92, 74, 0.09);
-      color: #1a5c4a;
+      background: #edf5f2;
+      color: var(--green);
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
-      margin-top: 0px;
     }
-    .icon svg { width: 9px; height: 9px; display: block; }
-    .contact-item a { color: inherit; text-decoration: none; }
-    .contact-label { color: #60716c; }
+    .c-icon svg { width: 8.5px; height: 8.5px; display: block; }
+    .contact-row a { color: inherit; text-decoration: none; }
+    .muted { color: #647570; }
     .front-right {
-      width: 1.18in;
+      width: 1.05in;
+      flex-shrink: 0;
       display: flex;
       flex-direction: column;
-      align-items: flex-end;
-      justify-content: space-between;
-      padding-top: 2px;
-    }
-    .tag {
-      display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 6px 10px;
-      border-radius: 999px;
-      background: rgba(26, 92, 74, 0.08);
-      color: #1a5c4a;
-      font-size: 7px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      border: 1px solid rgba(26, 92, 74, 0.1);
+      justify-content: flex-end;
+      padding-bottom: 2px;
     }
-    .tag-dot {
-      width: 5px; height: 5px; border-radius: 50%; background: #3f9a7f;
-    }
-    .qr-box {
-      width: 0.98in;
-      text-align: center;
-    }
-    .qr-frame {
-      width: 0.98in;
-      height: 0.98in;
+    .qr-wrap {
+      width: 0.96in;
+      height: 0.96in;
       background: #fff;
-      border: 1px solid #d5e4de;
+      border: 1px solid #d6e4de;
       border-radius: 10px;
       padding: 6px;
-      box-shadow: 0 6px 14px rgba(31,45,42,0.06);
+      box-shadow: 0 4px 10px rgba(31,45,42,0.05);
     }
-    .qr-frame img {
+    .qr-wrap img {
       width: 100%;
       height: 100%;
       display: block;
       object-fit: contain;
     }
-    .qr-caption {
-      margin-top: 6px;
+    .scan-label {
+      margin-top: 7px;
+      text-align: center;
       font-size: 6.8px;
-      line-height: 1.35;
-      color: #56706a;
-      font-weight: 600;
+      line-height: 1.4;
+      color: #5f736d;
+    }
+    .scan-label strong {
+      display: block;
+      font-size: 7.2px;
+      color: var(--green);
+      margin-bottom: 2px;
       letter-spacing: 0.02em;
     }
-    .qr-caption span {
-      display: block;
-      color: #1a5c4a;
-      font-weight: 700;
-      margin-bottom: 2px;
-      font-size: 7.2px;
-    }
 
-    /* Back */
+    /* ===================== BACK ===================== */
     .back {
-      background:
-        radial-gradient(circle at 15% 20%, rgba(168, 213, 194, 0.22), rgba(168, 213, 194, 0) 30%),
-        linear-gradient(160deg, #163c34 0%, #1a5c4a 55%, #215f4f 100%);
-      color: #eef6f3;
+      background: linear-gradient(160deg, #153d34 0%, #1a5c4a 58%, #236555 100%);
+      color: #edf6f3;
       border: 1px solid #1a5c4a;
-      padding: 0.32in;
+    }
+    .back-pattern {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 22px 22px;
+      opacity: 0.9;
+    }
+    .back-circle {
+      position: absolute;
+      right: -30px;
+      top: -30px;
+      width: 140px;
+      height: 140px;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 50%;
+    }
+    .back-circle2 {
+      position: absolute;
+      right: 10px;
+      top: 10px;
+      width: 90px;
+      height: 90px;
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 50%;
+    }
+    .back-inner {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      padding: 0.3in 0.32in;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -282,53 +283,57 @@
     .back-top {
       display: flex;
       justify-content: space-between;
+      gap: 20px;
       align-items: flex-start;
-      gap: 16px;
     }
     .back-kicker {
-      font-size: 7.5px;
+      margin: 0 0 8px;
+      font-size: 7px;
       font-weight: 700;
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: #b9dace;
-      margin: 0 0 10px;
+      color: #b8d8cc;
     }
     .back-title {
-      font-family: "Playfair Display", Georgia, serif;
-      font-size: 24px;
-      line-height: 1.15;
       margin: 0;
-      color: #f6fbf9;
-      max-width: 2.3in;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 25px;
+      line-height: 1.12;
+      color: #f7fbf9;
+      letter-spacing: -0.01em;
     }
-    .back-title em {
-      font-style: normal;
-      color: #cfe7dc;
+    .back-title span { color: #cde5da; }
+    .back-sub {
+      margin: 10px 0 0;
+      font-size: 8px;
+      line-height: 1.7;
+      color: #d5e7e1;
+      max-width: 2.2in;
     }
     .back-qr {
-      width: 0.86in;
-      height: 0.86in;
+      width: 0.8in;
+      height: 0.8in;
       background: #fff;
-      border-radius: 10px;
       padding: 5px;
+      border-radius: 8px;
       flex-shrink: 0;
     }
     .back-qr img { width: 100%; height: 100%; display: block; }
     .back-services {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px 18px;
-      margin: 14px 0 14px;
+      gap: 7px 18px;
+      margin: 10px 0;
     }
-    .back-service {
-      font-size: 8px;
-      line-height: 1.4;
-      color: #e4efe9;
+    .service {
       display: flex;
-      align-items: flex-start;
       gap: 7px;
+      align-items: flex-start;
+      font-size: 7.6px;
+      line-height: 1.45;
+      color: #e7f1ed;
     }
-    .check {
+    .tick {
       width: 12px;
       height: 12px;
       border-radius: 50%;
@@ -336,38 +341,40 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      color: #d3e8df;
+      font-size: 7px;
       flex-shrink: 0;
       margin-top: 0;
-      color: #d8ede5;
-      font-size: 8px;
     }
     .back-bottom {
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
       gap: 16px;
-      border-top: 1px solid rgba(255,255,255,0.16);
       padding-top: 10px;
+      border-top: 1px solid rgba(255,255,255,0.16);
     }
-    .back-web {
-      font-size: 9px;
-      color: #dcece6;
+    .web {
+      font-size: 8.2px;
+      color: #d4e7e0;
       line-height: 1.5;
     }
-    .back-web strong {
+    .web strong {
       display: block;
       font-size: 11px;
       color: #ffffff;
       margin-bottom: 2px;
       letter-spacing: 0.01em;
     }
-    .back-note {
-      font-size: 7.5px;
-      color: #bfd7cd;
+    .location {
       text-align: right;
-      line-height: 1.5;
+      font-size: 7.6px;
+      line-height: 1.6;
+      color: #cfe2da;
     }
+    .location strong { color: #f3f8f6; }
 
+    /* actions */
     .actions {
       margin-top: 28px;
       display: flex;
@@ -386,6 +393,8 @@
       font-weight: 600;
       cursor: pointer;
       text-decoration: none;
+      display: inline-flex;
+      align-items: center;
     }
     .btn:hover { background: #134438; }
     .btn-alt {
@@ -393,122 +402,132 @@
       color: #1a5c4a;
       border: 1px solid #bfd4cb;
     }
+    .btn-alt:hover { background: #f5faf8; }
 
     @media (max-width: 900px) {
       .cards { grid-template-columns: 1fr; }
       .card { margin: 0; }
     }
     @media (max-width: 420px) {
-      .card {
-        transform: scale(0.9);
-        transform-origin: top left;
-      }
-      .card-wrap { overflow: auto; }
+      .card-wrap { overflow-x: auto; padding-bottom: 6px; }
     }
     @media print {
+      @page { size: auto; margin: 10mm; }
       body { background: #fff; padding: 0; }
       .page { max-width: none; }
-      h1, .intro, .print-note, .actions, .label { display: none !important; }
+      .page-title, .page-sub, .note, .actions, .side-label { display: none !important; }
       .cards { display: block; }
-      .card-wrap { page-break-inside: avoid; margin: 0 0 18px; }
-      .card { box-shadow: none; margin: 0; }
+      .card-block { page-break-inside: avoid; margin: 0 0 14mm; }
+      .card { box-shadow: none; }
     }
   </style>
 </head>
 <body>
   <div class="page">
-    <h1>Business Card (Print Ready)</h1>
-    <p class="intro">Premium business card for <strong>Raviteja Tax Consultancy</strong> with your contact details and a website QR code. You can print this page (front + back) or send it to a printing shop.</p>
-    <div class="print-note"><strong>Tip:</strong> For best print results, use browser Print → Paper size: custom 3.5 x 2 inches (or scale to fit), margins none, and enable background graphics. The QR code scans to <strong>https://ravitejataxconsultancy.in/</strong>.</div>
+    <h1 class="page-title">Professional Business Card</h1>
+    <p class="page-sub">Clean, print-ready business card for Raviteja Tax Consultancy with contact details and a website QR code for marketing.</p>
+    <div class="note">
+      <strong>Print instructions:</strong> Click <strong>Print / Save as PDF</strong>. For physical cards, use <strong>3.5 x 2 inch</strong> card size, <strong>margins: none</strong>, and turn on <strong>Background graphics</strong>. The QR code opens <strong>https://ravitejataxconsultancy.in/</strong>.
+    </div>
 
     <div class="cards">
-      <div class="card-wrap">
-        <p class="label">Front side</p>
-        <div class="card front">
+      <div class="card-block">
+        <p class="side-label">Front side</p>
+        <div class="card front" aria-label="Business card front">
+          <div class="front-accent"></div>
+          <div class="front-top-accent"></div>
           <div class="front-inner">
-            <div>
-              <div class="brand-row">
-                <div class="logo" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M4 16.5L8.2 11.4L11 14.2L15.3 8.2" stroke="#F4F7F5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M12.8 8.2H15.3V10.7" stroke="#F4F7F5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M4 7.5H10.2" stroke="#A8D5C2" stroke-width="1.4" stroke-linecap="round"/>
-                  </svg>
+            <div class="front-left">
+              <div>
+                <div class="brand">
+                  <div class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M4 16.5L8.2 11.4L11 14.2L15.3 8.2" stroke="#F4F7F5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M12.8 8.2H15.3V10.7" stroke="#F4F7F5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M4 7.5H10.2" stroke="#A8D5C2" stroke-width="1.4" stroke-linecap="round"/>
+                    </svg>
+                  </div>
+                  <div class="brand-text">
+                    <p class="brand-name">Raviteja Tax Consultancy</p>
+                    <p class="brand-tag">Tax &bull; GST &bull; Compliance</p>
+                  </div>
                 </div>
-                <div class="brand-name">
-                  Raviteja Tax Consultancy
-                  <span>Trusted Tax & Compliance Support</span>
+
+                <div class="person">
+                  <p class="person-name">Raviteja</p>
+                  <p class="person-role">Tax &amp; Financial Consultant</p>
                 </div>
               </div>
 
-              <div class="person">
-                <p class="person-name">Raviteja</p>
-                <p class="person-title">Tax & Financial Consultant</p>
-              </div>
-
-              <div class="contact">
-                <div class="contact-item">
-                  <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M22 16.9v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07A19.5 19.5 0 0 1 5.17 12.8 19.8 19.8 0 0 1 2.11 4.14 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.72c.13 1 .37 1.98.72 2.92a2 2 0 0 1-.45 2.11L8.1 10.02a16 16 0 0 0 5.88 5.88l1.27-1.27a2 2 0 0 1 2.11-.45c.94.35 1.92.59 2.92.72A2 2 0 0 1 22 16.9Z" stroke="currentColor" stroke-width="1.8"/></svg></span>
-                  <div><a href="tel:+919391308157">+91 93913 08157</a> <span class="contact-label">(Call / WhatsApp)</span></div>
-                </div>
-                <div class="contact-item">
-                  <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16v12H4V6Z" stroke="currentColor" stroke-width="1.8"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.8"/></svg></span>
-                  <div><a href="mailto:ravitejagorjirla@gmail.com">ravitejagorjirla@gmail.com</a></div>
-                </div>
-                <div class="contact-item">
-                  <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-5.4-7-10.2a7 7 0 1 1 14 0c0 4.8-7 10.2-7 10.2Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.7" stroke="currentColor" stroke-width="1.8"/></svg></span>
-                  <div>Hyderabad <span class="contact-label">| Services all over India</span></div>
-                </div>
-                <div class="contact-item">
-                  <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18" stroke="currentColor" stroke-width="1.5"/></svg></span>
-                  <div><a href="https://ravitejataxconsultancy.in/">www.ravitejataxconsultancy.in</a></div>
+              <div>
+                <div class="divider"></div>
+                <div class="contact-list">
+                  <div class="contact-row">
+                    <span class="c-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M22 16.9v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07A19.5 19.5 0 0 1 5.17 12.8 19.8 19.8 0 0 1 2.11 4.14 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.72c.13 1 .37 1.98.72 2.92a2 2 0 0 1-.45 2.11L8.1 10.02a16 16 0 0 0 5.88 5.88l1.27-1.27a2 2 0 0 1 2.11-.45c.94.35 1.92.59 2.92.72A2 2 0 0 1 22 16.9Z" stroke="currentColor" stroke-width="1.8"/></svg></span>
+                    <div><a href="tel:+919391308157">+91 93913 08157</a> <span class="muted">(Call / WhatsApp)</span></div>
+                  </div>
+                  <div class="contact-row">
+                    <span class="c-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16v12H4V6Z" stroke="currentColor" stroke-width="1.8"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.8"/></svg></span>
+                    <div><a href="mailto:ravitejagorjirla@gmail.com">ravitejagorjirla@gmail.com</a></div>
+                  </div>
+                  <div class="contact-row">
+                    <span class="c-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18" stroke="currentColor" stroke-width="1.5"/></svg></span>
+                    <div><a href="https://ravitejataxconsultancy.in/">www.ravitejataxconsultancy.in</a></div>
+                  </div>
+                  <div class="contact-row">
+                    <span class="c-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-5.4-7-10.2a7 7 0 1 1 14 0c0 4.8-7 10.2-7 10.2Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.7" stroke="currentColor" stroke-width="1.8"/></svg></span>
+                    <div>Hyderabad <span class="muted">| Serving clients across India</span></div>
+                  </div>
                 </div>
               </div>
             </div>
 
             <div class="front-right">
-              <div class="tag"><span class="tag-dot" aria-hidden="true"></span>All Over India</div>
-              <div class="qr-box">
-                <div class="qr-frame">
-                  <img src="images/website-qr-brand.png" alt="QR code to Raviteja Tax Consultancy website">
-                </div>
-                <div class="qr-caption"><span>Scan to visit website</span>ravitejataxconsultancy.in</div>
+              <div class="qr-wrap">
+                <img src="images/website-qr-brand.png" alt="QR code to open ravitejataxconsultancy.in">
               </div>
+              <p class="scan-label"><strong>Scan for Website</strong>ravitejataxconsultancy.in</p>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="card-wrap">
-        <p class="label">Back side</p>
-        <div class="card back">
-          <div class="back-top">
-            <div>
-              <p class="back-kicker">Raviteja Tax Consultancy</p>
-              <h2 class="back-title">Smart tax.<br><em>Clear compliance.</em></h2>
+      <div class="card-block">
+        <p class="side-label">Back side</p>
+        <div class="card back" aria-label="Business card back">
+          <div class="back-pattern"></div>
+          <div class="back-circle"></div>
+          <div class="back-circle2"></div>
+          <div class="back-inner">
+            <div class="back-top">
+              <div>
+                <p class="back-kicker">Professional Services</p>
+                <h2 class="back-title">Trusted support for<br><span>tax &amp; compliance.</span></h2>
+                <p class="back-sub">Reliable guidance for individuals, professionals, and businesses across India.</p>
+              </div>
+              <div class="back-qr">
+                <img src="images/website-qr.png" alt="QR code to open ravitejataxconsultancy.in">
+              </div>
             </div>
-            <div class="back-qr">
-              <img src="images/website-qr.png" alt="QR code to Raviteja Tax Consultancy website">
-            </div>
-          </div>
 
-          <div class="back-services">
-            <div class="back-service"><span class="check" aria-hidden="true">✓</span><span>Income Tax &amp; ITR Filing</span></div>
-            <div class="back-service"><span class="check" aria-hidden="true">✓</span><span>GST Registration &amp; Returns</span></div>
-            <div class="back-service"><span class="check" aria-hidden="true">✓</span><span>Accounting &amp; Bookkeeping</span></div>
-            <div class="back-service"><span class="check" aria-hidden="true">✓</span><span>TDS &amp; Payroll Compliance</span></div>
-            <div class="back-service"><span class="check" aria-hidden="true">✓</span><span>PF, ESI &amp; Labour Compliance</span></div>
-            <div class="back-service"><span class="check" aria-hidden="true">✓</span><span>Financial &amp; Business Support</span></div>
-          </div>
-
-          <div class="back-bottom">
-            <div class="back-web">
-              <strong>www.ravitejataxconsultancy.in</strong>
-              Scan QR for services &amp; consultation
+            <div class="back-services">
+              <div class="service"><span class="tick" aria-hidden="true">✓</span><span>Income Tax &amp; ITR Filing</span></div>
+              <div class="service"><span class="tick" aria-hidden="true">✓</span><span>GST Registration &amp; Returns</span></div>
+              <div class="service"><span class="tick" aria-hidden="true">✓</span><span>Accounting &amp; Bookkeeping</span></div>
+              <div class="service"><span class="tick" aria-hidden="true">✓</span><span>TDS &amp; Payroll Compliance</span></div>
+              <div class="service"><span class="tick" aria-hidden="true">✓</span><span>PF, ESI &amp; Labour Compliance</span></div>
+              <div class="service"><span class="tick" aria-hidden="true">✓</span><span>Financial &amp; Business Support</span></div>
             </div>
-            <div class="back-note">
-              Hyderabad<br>
-              Serving clients across India
+
+            <div class="back-bottom">
+              <div class="web">
+                <strong>www.ravitejataxconsultancy.in</strong>
+                Scan the QR code to visit the website
+              </div>
+              <div class="location">
+                <strong>Hyderabad</strong><br>
+                Services available all over India
+              </div>
             </div>
           </div>
         </div>
@@ -517,7 +536,7 @@
 
     <div class="actions">
       <button class="btn" onclick="window.print()">Print / Save as PDF</button>
-      <a class="btn btn-alt" href="images/website-qr.png" download>Download Website QR</a>
+      <a class="btn btn-alt" href="images/website-qr.png" download>Download QR Code</a>
       <a class="btn btn-alt" href="https://ravitejataxconsultancy.in/" target="_blank" rel="noopener">Open Website</a>
     </div>
   </div>
