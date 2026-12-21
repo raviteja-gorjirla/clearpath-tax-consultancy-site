@@ -88,78 +88,34 @@
     });
   }
 
-  // ---------- Due dates slider ----------
-  var dueTrack = qs('#due-track');
-  var dueViewport = qs('.due-slider-viewport');
-  var dueSlides = qsa('.due-slide');
-  var dueDotsWrap = qs('#due-dots');
-  if (dueTrack && dueViewport && dueSlides.length > 0 && dueDotsWrap) {
+  // ---------- Due dates slider (hero-style, one slide at a time) ----------
+  var dueSlides = qsa('.due-hero-slide');
+  var dueDots = qsa('.due-dot');
+  if (dueSlides.length > 1) {
     var dueIndex = 0;
     var dueTimer = null;
 
-    function getDueVisibleCount() {
-      var w = window.innerWidth;
-      if (w <= 700) return 1;
-      if (w <= 1100) return 2;
-      return 3;
-    }
-
-    function getDueMaxIndex() {
-      return Math.max(0, dueSlides.length - getDueVisibleCount());
-    }
-
-    function buildDueDots() {
-      var max = getDueMaxIndex();
-      dueDotsWrap.innerHTML = '';
-      for (var i = 0; i <= max; i++) {
-        (function (idx) {
-          var btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'due-dot' + (idx === dueIndex ? ' is-active' : '');
-          btn.setAttribute('aria-label', 'Show due dates group ' + (idx + 1));
-          btn.addEventListener('click', function () {
-            dueIndex = idx;
-            updateDueSlider();
-          });
-          dueDotsWrap.appendChild(btn);
-        })(i);
-      }
-    }
-
-    function renderDueDots() {
-      var dots = qsa('.due-dot', dueDotsWrap);
-      dots.forEach(function (dot, idx) {
-        dot.classList.toggle('is-active', idx === dueIndex);
-      });
-    }
-
-    function updateDueSlider() {
-      var max = getDueMaxIndex();
-      if (dueIndex > max) dueIndex = 0;
-      var slideWidth = dueSlides[0].getBoundingClientRect().width;
-      var gap = 20;
-      var offset = dueIndex * (slideWidth + gap);
-      dueTrack.style.transform = 'translateX(-' + offset + 'px)';
-      renderDueDots();
+    function showDueSlide(next) {
+      dueSlides[dueIndex].classList.remove('is-active');
+      if (dueDots[dueIndex]) dueDots[dueIndex].classList.remove('is-active');
+      dueIndex = next;
+      dueSlides[dueIndex].classList.add('is-active');
+      if (dueDots[dueIndex]) dueDots[dueIndex].classList.add('is-active');
     }
 
     function nextDueSlide() {
-      var max = getDueMaxIndex();
-      dueIndex = dueIndex >= max ? 0 : dueIndex + 1;
-      updateDueSlider();
+      var next = (dueIndex + 1) % dueSlides.length;
+      showDueSlide(next);
     }
 
-    function rebuildDueSlider() {
-      var max = getDueMaxIndex();
-      if (dueIndex > max) dueIndex = max;
-      buildDueDots();
-      updateDueSlider();
-    }
+    dueDots.forEach(function (dot, idx) {
+      dot.addEventListener('click', function () {
+        if (idx === dueIndex) return;
+        showDueSlide(idx);
+      });
+    });
 
-    buildDueDots();
-    updateDueSlider();
     dueTimer = window.setInterval(nextDueSlide, 2000);
-
     document.addEventListener('visibilitychange', function () {
       if (document.hidden) {
         window.clearInterval(dueTimer);
@@ -167,12 +123,6 @@
       } else if (!dueTimer) {
         dueTimer = window.setInterval(nextDueSlide, 2000);
       }
-    });
-
-    var resizeTimer;
-    window.addEventListener('resize', function () {
-      window.clearTimeout(resizeTimer);
-      resizeTimer = window.setTimeout(rebuildDueSlider, 120);
     });
   }
 

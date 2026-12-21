@@ -1236,7 +1236,7 @@ summary:focus-visible {
 
 
 /* ===========================================
-   Due dates slider
+   Due dates slider (hero-style)
    =========================================== */
 .section-due-dates {
   background: #f7fbf9;
@@ -1244,78 +1244,77 @@ summary:focus-visible {
   border-bottom: 1px solid var(--line);
 }
 
-.due-slider-viewport {
-  overflow: hidden;
-  border-radius: 18px;
-}
-
-.due-track {
-  display: flex;
-  gap: 20px;
-  transition: transform 550ms ease;
-  will-change: transform;
-}
-
-.due-slide {
-  flex: 0 0 calc((100% - 40px) / 3);
-  min-width: 0;
-}
-
-.due-card {
+.due-hero-slider {
   position: relative;
-  min-height: 320px;
-  border-radius: 18px;
+  min-height: 420px;
+  border-radius: 20px;
   overflow: hidden;
+  box-shadow: 0 14px 34px rgba(31, 45, 42, 0.1);
   border: 1px solid #d5e5df;
-  box-shadow: 0 10px 28px rgba(31, 45, 42, 0.08);
-  background: #dbeae4;
+  background: #243733;
 }
 
-.due-card-media {
+.due-hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 700ms ease, visibility 700ms ease;
+  pointer-events: none;
+}
+
+.due-hero-slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.due-hero-bg {
   position: absolute;
   inset: 0;
   background-size: cover;
   background-position: center;
-  transform: scale(1);
-  transition: transform 500ms ease;
-}
-
-.due-card:hover .due-card-media {
   transform: scale(1.04);
+  transition: transform 4500ms ease;
 }
 
-.due-card-overlay {
+.due-hero-slide.is-active .due-hero-bg {
+  transform: scale(1);
+}
+
+.due-hero-overlay {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(16, 36, 31, 0.22) 0%, rgba(16, 36, 31, 0.45) 38%, rgba(16, 36, 31, 0.78) 100%),
-    linear-gradient(135deg, rgba(26, 92, 74, 0.22) 0%, rgba(26, 92, 74, 0.05) 100%);
+    linear-gradient(100deg, rgba(14, 31, 27, 0.82) 0%, rgba(14, 31, 27, 0.62) 42%, rgba(14, 31, 27, 0.34) 100%),
+    linear-gradient(180deg, rgba(14, 31, 27, 0.22) 0%, rgba(14, 31, 27, 0.52) 100%);
 }
 
-.due-card-content {
+.due-hero-content {
   position: relative;
   z-index: 2;
-  min-height: 320px;
+  min-height: 420px;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding: 28px 24px;
+  padding: 44px 44px 64px;
+  max-width: 760px;
   color: #f5faf8;
 }
 
 .due-tag {
   display: inline-flex;
   align-self: flex-start;
-  padding: 7px 12px;
+  padding: 8px 14px;
   border-radius: 999px;
-  background: rgba(232, 246, 241, 0.16);
+  background: rgba(232, 246, 241, 0.14);
   border: 1px solid rgba(232, 246, 241, 0.28);
   color: #e7f4ef;
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  margin: 0 0 16px;
+  margin: 0 0 18px;
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
 }
@@ -1323,56 +1322,45 @@ summary:focus-visible {
 .due-date {
   margin: 0 0 10px;
   font-family: "Playfair Display", Georgia, serif;
-  font-size: 38px;
-  line-height: 1.05;
+  font-size: clamp(40px, 5vw, 64px);
+  line-height: 1.02;
   color: #ffffff;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
+  text-shadow: 0 2px 18px rgba(0,0,0,0.2);
 }
 
 .due-date span {
   display: block;
-  margin-top: 6px;
+  margin-top: 8px;
   font-family: "DM Sans", Arial, sans-serif;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.4;
   font-weight: 500;
-  color: #dbeae5;
+  color: #dceae5;
   letter-spacing: 0;
 }
 
 .due-title {
   margin: 0 0 10px;
-  font-size: 22px;
-  line-height: 1.25;
+  font-size: clamp(24px, 3vw, 34px);
+  line-height: 1.2;
   color: #ffffff;
   font-weight: 700;
 }
 
 .due-text {
   margin: 0;
-  font-size: 14px;
-  line-height: 1.75;
-  color: #e1ece8;
-  max-width: 300px;
+  font-size: 16px;
+  line-height: 1.85;
+  color: #e5eeeb;
+  max-width: 620px;
 }
 
-.due-slider-controls {
-  margin-top: 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-
-.due-slider-note {
-  margin: 0;
-  font-size: 13px;
-  color: #667773;
-  line-height: 1.7;
-}
-
-.due-dots {
+.due-hero-dots {
+  position: absolute;
+  left: 44px;
+  bottom: 24px;
+  z-index: 3;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -1384,41 +1372,47 @@ summary:focus-visible {
   border-radius: 999px;
   border: 0;
   padding: 0;
-  background: #b7cec4;
+  background: rgba(255,255,255,0.42);
   cursor: pointer;
   transition: all 220ms ease;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.2);
 }
 
 .due-dot:hover {
-  background: #7fae9b;
+  background: rgba(255,255,255,0.75);
 }
 
 .due-dot.is-active {
   width: 26px;
-  background: #1a5c4a;
+  background: #ffffff;
 }
 
 .due-dot:focus-visible {
-  outline: 2px solid var(--green);
+  outline: 2px solid #ffffff;
   outline-offset: 3px;
 }
 
-@media (max-width: 1100px) {
-  .due-slide {
-    flex-basis: calc((100% - 20px) / 2);
-  }
+.due-slider-note {
+  margin: 18px 0 0;
+  font-size: 13px;
+  color: #667773;
+  line-height: 1.7;
 }
 
-@media (max-width: 700px) {
-  .due-slide {
-    flex-basis: 100%;
+@media (max-width: 760px) {
+  .due-hero-slider,
+  .due-hero-content {
+    min-height: 360px;
   }
-  .due-card,
-  .due-card-content {
-    min-height: 290px;
+  .due-hero-content {
+    padding: 28px 22px 58px;
   }
-  .due-date {
-    font-size: 34px;
+  .due-hero-dots {
+    left: 22px;
+    bottom: 20px;
+  }
+  .due-text {
+    font-size: 15px;
   }
 }
 
